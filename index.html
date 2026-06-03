@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Character Hub 🌟</title>
+    <style>
+        /* Modern Dark Theme Design */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0d0d11;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        header h1 {
+            color: #ff4757;
+            font-size: 2.8rem;
+            text-shadow: 0px 0px 15px rgba(255, 71, 87, 0.6);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #a4b0be;
+            font-size: 1.1rem;
+        }
+
+        /* Filter Buttons */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+        }
+
+        .filter-btn {
+            background-color: #1e1e24;
+            color: #ffffff;
+            border: 1px solid #ff4757;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #ff4757;
+            box-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+        }
+
+        /* Character Grid */
+        .character-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .char-card {
+            background-color: #16161a;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #23232a;
+            text-align: center;
+            padding-bottom: 15px;
+        }
+
+        .char-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0px 8px 20px rgba(255, 71, 87, 0.4);
+            border-color: #ff4757;
+        }
+
+        .char-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .char-card h3 {
+            margin-top: 12px;
+            font-size: 1.2rem;
+            color: #ffffff;
+        }
+
+        .char-card p {
+            color: #ffa502;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        /* Modal (Popup) Style */
+        .modal {
+            display: none; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background-color: #16161a;
+            max-width: 550px;
+            width: 100%;
+            max-height: 90vh;
+            border-radius: 20px;
+            overflow-y: auto;
+            position: relative;
+            border: 2px solid #ff4757;
+            box-shadow: 0px 0px 25px rgba(255, 71, 87, 0.5);
+            animation: popUp 0.3s ease-out;
+        }
+
+        @keyframes popUp {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .modal-info {
+            padding: 25px;
+        }
+
+        .modal-info h2 {
+            color: #ff4757;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #23232a;
+            padding-bottom: 8px;
+        }
+
+        .modal-info p {
+            margin-bottom: 12px;
+            color: #dcdde1;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .modal-info strong {
+            color: #ffa502;
+        }
+
+        .backstory-box {
+            background-color: #1f1f26;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ff4757;
+            margin-top: 15px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 35px;
+            color: #ffffff;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 1010;
+            text-shadow: 0 0 8px #000;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 480px) {
+            header h1 { font-size: 2rem; }
+            .modal-content { max-height: 95vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Anime Character Hub 🌟</h1>
+        <p>Click on any character to unlock their powers and hidden backstory!</p>
+    </header>
+
+    <!-- Filter Buttons -->
+    <div class="filter-container">
+        <button class="filter-btn active" onclick="filterAnime('All', this)">All</button>
+        <button class="filter-btn" onclick="filterAnime('Naruto', this)">Naruto</button>
+        <button class="filter-btn" onclick="filterAnime('One Piece', this)">One Piece</button>
+        <button class="filter-btn" onclick="filterAnime('Demon Slayer', this)">Demon Slayer</button>
+        <button class="filter-btn" onclick="filterAnime('Jujutsu Kaisen', this)">Jujutsu Kaisen</button>
+        <button class="filter-btn" onclick="filterAnime('Attack on Titan', this)">Attack on Titan</button>
+    </div>
+
+    <!-- Character Cards Grid -->
+    <div class="character-container" id="characterGrid"></div>
+
+    <!-- Popup Modal -->
+    <div class="modal" id="charModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <img src="" alt="" id="modalImg" class="modal-img">
+            <div class="modal-info">
+                <h2 id="modalName">Character Name</h2>
+                <p><strong>Anime:</strong> <span id="modalAnime"></span></p>
+                <p><strong>Role:</strong> <span id="modalRole"></span></p>
+                <p><strong>Powers & Abilities:</strong> <span id="modalPowers"></span></p>
+                <div class="backstory-box">
+                    <p><strong>Backstory (অতীতের গল্প):</strong></p>
+                    <p id="modalBackstory" style="margin-bottom: 0; font-style: italic; color: #f5f6fa;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Anime Characters Database with Mix Language (English + Bangla)
+        const characters = [
+            {
+                name: "Naruto Uzumaki",
+                anime: "Naruto",
+                role: "Main Protagonist (Hero)",
+                powers: "Rasengan, Shadow Clone Jutsu, Six Paths Sage Mode, Kurama Link",
+                backstory: "জন্মের পরেই তার শরীরে Nine-Tails Fox (কুরামা)-কে সিল করা হয়। বাবা-মা না থাকায় পুরো গ্রাম তাকে দানব ভেবে ঘৃণা করত। ছোটবেলা কাটিয়েছেন চরম একাকীত্বে। কিন্তু হাল না ছেড়ে নিজের মেহনতে সে গ্রামের সবার মন জয় করে এবং শেষ পর্যন্ত নিজের স্বপ্ন পূরণ করে 'Hokage' হয়ে দেখায়!",
+                image: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500"
+            },
+            {
+                name: "Monkey D. Luffy",
+                anime: "One Piece",
+                role: "Captain of Straw Hat Pirates",
+                powers: "Gomu Gomu no Mi (Rubber Body), All 3 Types of Haki, Gear 5 (Sun God Nika)",
+                backstory: "ছোটবেলায় Shanks-এর কাছ থেকে পাওয়া Straw Hat মাথায় দিয়ে জলদস্যু হওয়ার কসম খায়। ভুলবশত শয়তানি ফল (Devil Fruit) খেয়ে তার শরীর রবারের মতো হয়ে যায়। নিজের ভাই Ace-কে হারানোর বড় শোক বুকে চেপে সে সাগরে লড়াই করে চলেছে। তার একমাত্র লক্ষ্য হলো King of the Pirates হওয়া!",
+                image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500"
+            },
+            {
+                name: "Tanjiro Kamado",
+                anime: "Demon Slayer",
+                role: "Main Protagonist / Demon Slayer",
+                powers: "Water Breathing, Hinokami Kagura (Sun Breathing), Marked State",
+                backstory: "সে ছিল এক সাধারণ পাহাড়ী ছেলে যে কাঠকয়লা বিক্রি করত। একদিন বাড়ি ফিরে দেখে এক নিষ্ঠুর ডেমন তার পুরো পরিবারকে জবাই করেছে এবং একমাত্র ছোট বোন Nezuko ডেমন হয়ে গেছে। বোনকে আবার মানুষ করার এবং পরিবারের প্রতিশোধ নেওয়ার জন্য সে হাতে তলোয়ার তুলে নেয় এবং Demon Slayer Corps-এ যোগ দেয়।",
+                image: "https://images.unsplash.com/photo-1627556587421-4b130e61e0f0?w=500"
+            },
+            {
+                name: "Gojo Satoru",
+                anime: "Jujutsu Kaisen",
+                role: "Special Grade Jujutsu Sorcerer / Mentor",
+                powers: "Limitless, Six Eyes, Unlimited Void (Domain Expansion), Hollow Purple",
+                backstory: "গোজো বংশের কয়েকশ বছরের মধ্যে প্রথম জাদুকর যে একই সাথে 'Six Eyes' এবং 'Limitless' ক্ষমতা নিয়ে জন্মেছে। ছোটবেলা থেকেই শত্রুরা তাকে মারার জন্য কোটি কোটি টাকা বাউন্টি রাখত। সে এতটাই শক্তিশালী যে তার জন্মের কারণে পুরো পৃথিবীর অভিশাপ ও শক্তির ব্যালেন্স বদলে যায়। He is literally the strongest sorcerer alive!",
+                image: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=500"
+            },
+            {
+                name: "Eren Yeager",
+                anime: "Attack on Titan",
+                role: "Protagonist turned Anti-Hero",
+                powers: "Attack Titan, Founding Titan, War Hammer Titan",
+                backstory: "দেয়ালের ভেতরের শান্ত জীবন ধ্বংস হয়ে যায় যখন Colossal Titan দেয়াল ভেঙে ফেলে। এলেনের চোখের সামনে একটি টাইটান তার মাকে জীবন্ত গিলে খায়। সেই রাগে সে প্রতিজ্ঞা করে পৃথিবীর বুক থেকে সব টাইটান শেষ করে দেবে। কিন্তু সত্য জানার পর, নিজের স্বাধীনতার জন্য সে নিজেই পুরো পৃথিবীর সবচেয়ে বড় ভিলেন বা থ্রেট হয়ে দাঁড়ায়।",
+                image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=500"
+            },
+            {
+                name: "Ryomen Sukuna",
+                anime: "Jujutsu Kaisen",
+                role: "Main Antagonist (King of Curses)",
+                powers: "Dismantle and Cleave, Malevolent Shrine, Fire Arrow, Reverse Cursed Technique",
+                backstory: "আজ থেকে ১০০০ বছর আগে Heian Era-তে সুকুনা একজন মানুষ জাদুকর ছিল। কিন্তু সে এতটাই নিষ্ঠুর ও শক্তিশালী হয়ে ওঠে যে তাকে মারতে সব জাদুকরদের এক হতে হয়েছিল। মৃত্যুর পর তার ২০টি আঙুল সিল করে রাখা হয়। ইটাদোরি ইউজি তার একটি আঙুল গিলে ফেলায় সুকুনা আবার আধুনিক যুগে জেগে ওঠে চরম ধ্বংসলীলা চালাতে।",
+                image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500"
+            }
+        ];
+
+        const characterGrid = document.getElementById('characterGrid');
+
+        // Render Characters
+        function displayCharacters(animeFilter = "All") {
+            characterGrid.innerHTML = "";
+            characters.forEach((char, index) => {
+                if (animeFilter === "All" || char.anime === animeFilter) {
+                    const card = document.createElement('div');
+                    card.classList.add('char-card');
+                    card.setAttribute('onclick', `openModal(${index})`);
+                    
+                    card.innerHTML = `
+                        <img src="${char.image}" alt="${char.name}">
+                        <h3>${char.name}</h3>
+                        <p>${char.anime}</p>
+                    `;
+                    characterGrid.appendChild(card);
+                }
+            });
+        }
+
+        // Filter Function
+        function filterAnime(animeName, btnElement) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            // Add active class to clicked button
+            btnElement.classList.add('active');
+            // Display filtered characters
+            displayCharacters(animeName);
+        }
+
+        // Open Modal
+        const modal = document.getElementById('charModal');
+        function openModal(index) {
+            const char = characters[index];
+            document.getElementById('modalImg').src = char.image;
+            document.getElementById('modalName').innerText = char.name;
+            document.getElementById('modalAnime').innerText = char.anime;
+            document.getElementById('modalRole').innerText = char.role;
+            document.getElementById('modalPowers').innerText = char.powers;
+            document.getElementById('modalBackstory').innerText = char.backstory;
+            
+            modal.style.display = "flex";
+        }
+
+        // Close Modal
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Initialize Website
+        displayCharacters();
+    </script>
+</body>
+</html>
